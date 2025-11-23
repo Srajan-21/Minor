@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { FaHome, FaRobot, FaCog, FaSearch, FaUser, FaBars, FaTimes } from 'react-icons/fa';
+import { FaHome, FaRobot, FaCog, FaSearch, FaUser, FaBars, FaTimes, FaShoppingCart } from 'react-icons/fa';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { useCart } from './CartContext';
 
 const Navbar = () => {
   const [showProfileMenu, setShowProfileMenu] = useState(false);
@@ -9,6 +10,7 @@ const Navbar = () => {
   const menuRef = useRef(null);
   const navigate = useNavigate();
   const { user, isAuthenticated, logout } = useAuth();
+  const { state: cartState } = useCart();
 
   const handleLogout = async () => {
     await logout();
@@ -76,13 +78,6 @@ const Navbar = () => {
               <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-red-500 to-orange-500 group-hover:w-4/5 transition-all duration-300"></span>
             </Link>
             <Link
-              to="/foodbot"
-              className="p-2 text-gray-700 hover:text-orange-500 transition-all duration-300 relative group"
-            >
-              <FaRobot size={18} />
-              <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-red-500 to-orange-500 group-hover:w-4/5 transition-all duration-300"></span>
-            </Link>
-            <Link
               to="/preferences"
               className="p-2 text-gray-700 hover:text-orange-500 transition-all duration-300 relative group"
             >
@@ -94,6 +89,20 @@ const Navbar = () => {
               className="p-2 text-gray-700 hover:text-orange-500 transition-all duration-300 relative group"
             >
               <FaSearch size={18} />
+              <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-red-500 to-orange-500 group-hover:w-4/5 transition-all duration-300"></span>
+            </Link>
+            <Link
+              to="/cart"
+              className="p-2 text-gray-700 hover:text-orange-500 transition-all duration-300 relative group"
+            >
+              <div className="relative">
+                <FaShoppingCart size={18} />
+                {cartState.totalItems > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full h-4 w-4 flex items-center justify-center">
+                    {cartState.totalItems}
+                  </span>
+                )}
+              </div>
               <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-red-500 to-orange-500 group-hover:w-4/5 transition-all duration-300"></span>
             </Link>
             <div className="relative" ref={menuRef}>
@@ -192,15 +201,6 @@ const Navbar = () => {
                 <span className="absolute bottom-0 left-4 w-0 h-0.5 bg-gradient-to-r from-red-500 to-orange-500 group-hover:w-16 transition-all duration-300"></span>
               </Link>
               <Link
-                to="/foodbot"
-                className="py-2 px-4 text-gray-700 hover:text-orange-500 transition-all duration-300 relative group flex items-center"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                <FaRobot size={18} className="mr-3" />
-                FoodBot
-                <span className="absolute bottom-0 left-4 w-0 h-0.5 bg-gradient-to-r from-red-500 to-orange-500 group-hover:w-24 transition-all duration-300"></span>
-              </Link>
-              <Link
                 to="/preferences"
                 className="py-2 px-4 text-gray-700 hover:text-orange-500 transition-all duration-300 relative group flex items-center"
                 onClick={() => setIsMobileMenuOpen(false)}
@@ -216,6 +216,22 @@ const Navbar = () => {
               >
                 <FaSearch size={18} className="mr-3" />
                 Search
+                <span className="absolute bottom-0 left-4 w-0 h-0.5 bg-gradient-to-r from-red-500 to-orange-500 group-hover:w-16 transition-all duration-300"></span>
+              </Link>
+              <Link
+                to="/cart"
+                className="py-2 px-4 text-gray-700 hover:text-orange-500 transition-all duration-300 relative group flex items-center"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <div className="relative mr-3">
+                  <FaShoppingCart size={18} />
+                  {cartState.totalItems > 0 && (
+                    <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full h-4 w-4 flex items-center justify-center">
+                      {cartState.totalItems}
+                    </span>
+                  )}
+                </div>
+                Cart
                 <span className="absolute bottom-0 left-4 w-0 h-0.5 bg-gradient-to-r from-red-500 to-orange-500 group-hover:w-16 transition-all duration-300"></span>
               </Link>
               <div className="relative" ref={menuRef}>

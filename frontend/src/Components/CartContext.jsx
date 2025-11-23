@@ -55,6 +55,20 @@ function cartReducer(state, action) {
       };
     }
 
+    case 'DELETE_ITEM': {
+      const itemToDelete = state.items.find(item => item.id === action.payload.id);
+      if (!itemToDelete) return state;
+
+      const newItems = state.items.filter(item => item.id !== action.payload.id);
+
+      return {
+        ...state,
+        items: newItems,
+        totalItems: state.totalItems - itemToDelete.quantity,
+        totalPrice: state.totalPrice - (itemToDelete.price * itemToDelete.quantity)
+      };
+    }
+
     case 'CLEAR_CART':
       return initialState;
 

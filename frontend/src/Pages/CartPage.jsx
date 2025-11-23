@@ -1,84 +1,176 @@
-// src/pages/CartPage.jsx
-import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
 import { useCart } from '../Components/CartContext';
-import Navbar from '../Components/Navbar';
-import Footer from '../Components/Footer';
+import { useNavigate } from 'react-router-dom';
+import { FaTrash, FaMinus, FaPlus, FaArrowLeft } from 'react-icons/fa';
 
 const CartPage = () => {
   const { state, dispatch } = useCart();
   const navigate = useNavigate();
+  const [address, setAddress] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState('cod');
 
   const handleRemove = (item) => {
     dispatch({ type: 'REMOVE_ITEM', payload: item });
   };
 
-  const handleCheckout = () => {
-    if (state.totalItems === 0) return;
-    alert(`Checkout successful! Total: ₹${state.totalPrice}`);
-    dispatch({ type: 'CLEAR_CART' });
-    navigate('/');
+  const handleAdd = (item) => {
+    dispatch({ type: 'ADD_ITEM', payload: item });
   };
 
+  const handleDelete = (item) => {
+    dispatch({ type: 'DELETE_ITEM', payload: item });
+  };
+
+  const handleCheckout = (e) => {
+    e.preventDefault();
+    if (state.totalItems === 0) return;
+    if (!address.trim()) {
+      alert('Please enter your delivery address.');
+      return;
+    }
+
+    // In a real app, you would send the order to the backend here.
+    // For now, we just clear the cart and navigate to success page.
+    dispatch({ type: 'CLEAR_CART' });
+    navigate('/order-success');
+  };
+
+  if (state.items.length === 0) {
+    return (
+      <div className="min-h-screen bg-orange-50 pt-24 px-4 flex flex-col items-center justify-center">
+        <h2 className="text-3xl font-bold text-gray-800 mb-4">Your Cart is Empty</h2>
+        <p className="text-gray-600 mb-8">Looks like you haven't added any delicious food yet.</p>
+        <button
+          onClick={() => navigate('/')}
+          className="bg-gradient-to-r from-red-500 to-orange-500 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+        >
+          Start Ordering
+        </button>
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-200 pt-10">
-      <Navbar />
+    <div className="min-h-screen bg-orange-50 pt-24 pb-12 px-4">
+      <div className="max-w-4xl mx-auto">
+        <button
+          onClick={() => navigate('/')}
+          className="flex items-center text-gray-600 hover:text-orange-500 mb-6 transition-colors"
+        >
+          <FaArrowLeft className="mr-2" /> Continue Shopping
+        </button>
 
-      <div className="max-w-4xl mx-auto px-6 py-12">
-        <h1 className="text-4xl font-bold text-gray-800 mb-8 text-center relative inline-block">
-          🛒 Your Cart
-          <span className="absolute bottom-[-8px] left-1/2 transform -translate-x-1/2 w-16 h-1 bg-gradient-to-r from-red-500 to-orange-500 rounded-full"></span>
-        </h1>
+        <h1 className="text-3xl font-bold text-gray-800 mb-8">Your Cart</h1>
 
-        {state.items.length === 0 ? (
-          <div className="text-center py-16 bg-white/70 backdrop-blur-md rounded-3xl border border-white/50 p-10 shadow-lg">
-            <p className="text-xl text-gray-600 mb-4">Your cart is empty</p>
-            <Link
-              to="/"
-              className="bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 text-white font-bold py-3 px-6 rounded-full shadow-lg hover:shadow-xl transition"
-            >
-              Browse Restaurants
-            </Link>
-          </div>
-        ) : (
-          <>
-            <div className="space-y-4 mb-8">
-              {state.items.map((item, index) => (
-                <div key={index} className="bg-white/70 backdrop-blur-md p-6 rounded-xl shadow-md border border-white/50 flex justify-between items-center hover:shadow-lg transition">
-                  <div>
-                    <h3 className="font-bold text-lg">{item.name}</h3>
-                    <p className="text-gray-600">From {item.restaurant}</p>
-                    <p className="font-semibold text-red-500">₹{item.price} × {item.quantity}</p>
-                  </div>
-                  <div className="flex items-center space-x-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* Cart Items List */}
+          <div className="md:col-span-2 space-y-4">
+            {state.items.map((item) => (
+              <div
+                key={item.id}
+                className="bg-white rounded-xl shadow-md p-4 flex items-center gap-4 animate-fadeIn"
+              >
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="w-24 h-24 object-cover rounded-lg"
+                />
+                <div className="flex-1">
+                  <h3 className="text-lg font-semibold text-gray-800">{item.name}</h3>
+                  <p className="text-sm text-gray-500">{item.restaurant}</p>
+                  <p className="text-orange-600 font-bold mt-1">₹{item.price * item.quantity}</p>
+                </div>
+                
+                <div className="flex flex-col items-end gap-2">
+                  <div className="flex items-center bg-gray-100 rounded-lg p-1">
                     <button
                       onClick={() => handleRemove(item)}
-                      className="bg-white/80 text-red-500 hover:text-red-700 font-bold py-1 px-3 rounded-full border border-red-300 hover:bg-red-50 transition"
+                      className="p-2 text-gray-600 hover:text-red-500 transition-colors"
                     >
-                      Remove
+                      <FaMinus size={12} />
+                    </button>
+                    <span className="w-8 text-center font-semibold text-gray-800">{item.quantity}</span>
+                    <button
+                      onClick={() => handleAdd(item)}
+                      className="p-2 text-gray-600 hover:text-green-500 transition-colors"
+                    >
+                      <FaPlus size={12} />
                     </button>
                   </div>
+                  <button
+                    onClick={() => handleDelete(item)}
+                    className="text-red-400 hover:text-red-600 text-sm flex items-center transition-colors"
+                  >
+                    <FaTrash size={12} className="mr-1" /> Remove
+                  </button>
                 </div>
-              ))}
-            </div>
-
-            <div className="bg-white/70 backdrop-blur-md p-6 rounded-xl shadow-lg border border-white/50">
-              <div className="flex justify-between text-xl font-bold mb-4">
-                <span>Total Items: {state.totalItems}</span>
-                <span>₹{state.totalPrice}</span>
               </div>
-              <button
-                onClick={handleCheckout}
-                className="w-full bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-bold py-3 px-6 rounded-full shadow-lg hover:shadow-xl transition"
-              >
-                ✅ Checkout Now
-              </button>
-            </div>
-          </>
-        )}
-      </div>
+            ))}
+          </div>
 
-      <Footer />
+          {/* Checkout Section */}
+          <div className="md:col-span-1">
+            <div className="bg-white rounded-xl shadow-md p-6 sticky top-24">
+              <h2 className="text-xl font-bold text-gray-800 mb-4">Order Summary</h2>
+              
+              <div className="space-y-2 mb-4 border-b border-gray-100 pb-4">
+                <div className="flex justify-between text-gray-600">
+                  <span>Total Items</span>
+                  <span>{state.totalItems}</span>
+                </div>
+                <div className="flex justify-between text-lg font-bold text-gray-800">
+                  <span>Total Amount</span>
+                  <span>₹{state.totalPrice}</span>
+                </div>
+              </div>
+
+              <form onSubmit={handleCheckout} className="space-y-4">
+                <div>
+                  <label htmlFor="address" className="block text-sm font-medium text-gray-700 mb-1">
+                    Delivery Address
+                  </label>
+                  <textarea
+                    id="address"
+                    rows="3"
+                    className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none transition-all"
+                    placeholder="Enter your full address..."
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
+                    required
+                  ></textarea>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Payment Method
+                  </label>
+                  <div className="flex items-center space-x-2 bg-gray-50 p-3 rounded-lg border border-gray-200">
+                    <input
+                      type="radio"
+                      id="cod"
+                      name="payment"
+                      value="cod"
+                      checked={paymentMethod === 'cod'}
+                      onChange={(e) => setPaymentMethod(e.target.value)}
+                      className="text-orange-500 focus:ring-orange-500"
+                    />
+                    <label htmlFor="cod" className="text-gray-700 font-medium cursor-pointer">
+                      Cash on Delivery
+                    </label>
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full bg-gradient-to-r from-red-500 to-orange-500 text-white py-3 rounded-xl font-bold shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-all duration-300"
+                >
+                  Place Order
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
