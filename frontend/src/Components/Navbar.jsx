@@ -128,12 +128,15 @@ const Navbar = () => {
                   <div className="py-2">
                     {isAuthenticated ? (
                       <>
-                        <div className="px-4 py-3 text-xs text-gray-600 border-b border-orange-100/50">
-                          {user?.name || user?.email}
-                          <div className="text-xs text-orange-500 mt-1">
-                            {user?.type === 'restaurant' ? 'Restaurant' : 'User'}
-                          </div>
-                        </div>
+                        <Link
+                          to={user?.user_metadata?.type === 'restaurant' ? "/restaurant/dashboard" : "/profile"}
+                          className="block px-4 py-3 text-sm text-gray-800 
+                                     hover:bg-orange-50 hover:text-orange-600 
+                                     transition-colors border-b border-orange-100/50 font-medium"
+                          onClick={() => setShowProfileMenu(false)}
+                        >
+                          {user?.user_metadata?.type === 'restaurant' ? 'Dashboard' : (user?.user_metadata?.name || user?.email || 'Profile')}
+                        </Link>
                         <button
                           onClick={handleLogout}
                           className="w-full text-left px-4 py-3 text-sm text-gray-800 
@@ -249,12 +252,18 @@ const Navbar = () => {
                     <div className="py-2">
                       {isAuthenticated ? (
                         <>
-                          <div className="px-4 py-3 text-xs text-gray-600 border-b border-orange-100/50 rounded-t-lg">
-                            {user?.name || user?.email}
-                            <div className="text-xs text-orange-500 mt-1">
-                              {user?.type === 'restaurant' ? 'Restaurant' : 'User'}
-                            </div>
-                          </div>
+                          <Link
+                            to={user?.user_metadata?.type === 'restaurant' ? "/restaurant/dashboard" : "/profile"}
+                            className="block px-4 py-3 text-sm text-gray-800 
+                                     hover:bg-orange-50 hover:text-orange-600 
+                                     transition-colors border-b border-orange-100/50 rounded-t-lg font-medium"
+                            onClick={() => {
+                              setShowProfileMenu(false);
+                              setIsMobileMenuOpen(false);
+                            }}
+                          >
+                            {user?.user_metadata?.type === 'restaurant' ? 'Dashboard' : (user?.user_metadata?.name || user?.email || 'Profile')}
+                          </Link>
                           <button
                             onClick={() => {
                               handleLogout();

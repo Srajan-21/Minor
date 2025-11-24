@@ -11,12 +11,16 @@ const Login = () => {
   const [error, setError] = useState('');
   const sectionRef = useRef(null);
   const navigate = useNavigate();
-  const { login, isAuthenticated } = useAuth();
+  const { login, isAuthenticated, user } = useAuth();
 
   useEffect(() => {
     // Redirect if already authenticated
-    if (isAuthenticated) {
-      navigate('/');
+    if (isAuthenticated && user) {
+      if (user.user_metadata?.type === 'restaurant') {
+        navigate('/restaurant/dashboard');
+      } else {
+        navigate('/');
+      }
       return;
     }
 
@@ -36,7 +40,7 @@ const Login = () => {
     return () => {
       if (sectionRef.current) observer.unobserve(sectionRef.current);
     };
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, navigate, user]);
 
   const isSectionVisible = (id) => visibleSections.includes(id);
 
@@ -54,9 +58,13 @@ const Login = () => {
     setLoading(true);
 
     try {
-      await login(formData);
-      // Redirect to home page
-      navigate('/');
+      const { user } = await login(formData);
+      // Redirect based on user type
+      if (user?.user_metadata?.type === 'restaurant') {
+        navigate('/restaurant/dashboard');
+      } else {
+        navigate('/');
+      }
     } catch (err) {
       setError(err.message || 'Login failed. Please try again.');
     } finally {
