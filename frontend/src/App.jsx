@@ -17,6 +17,8 @@ import OrderSuccess from './Pages/OrderSuccess.jsx';
 import { CartProvider } from './Components/CartContext.jsx';
 import { AuthProvider } from './contexts/AuthContext.jsx';
 
+import { Toaster } from 'react-hot-toast';
+
 function App() {
   const [showSplash, setShowSplash] = useState(true);
   const navigate = useNavigate();
@@ -37,6 +39,7 @@ function App() {
     <>
       <AuthProvider>
         <CartProvider>
+          <Toaster position="top-center" reverseOrder={false} />
           <Navbar />
           <Routes>
             <Route path="/" element={<Home />} />

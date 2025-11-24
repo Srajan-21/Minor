@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import Navbar from '../Components/Navbar';
+import Navbar from '../Components/Navbar'
 import { useAuth } from '../contexts/AuthContext';
-
+import BackButton from '../Components/BackButton';
 const Signup = () => {
   const [visibleSections, setVisibleSections] = useState([]);
   const [formData, setFormData] = useState({ name: '', email: '', password: '', type: 'user' });
@@ -31,10 +31,11 @@ const Signup = () => {
       { threshold: 0.1 }
     );
 
-    if (sectionRef.current) observer.observe(sectionRef.current);
+    const currentRef = sectionRef.current;
+    if (currentRef) observer.observe(currentRef);
 
     return () => {
-      if (sectionRef.current) observer.unobserve(sectionRef.current);
+      if (currentRef) observer.unobserve(currentRef);
     };
   }, [isAuthenticated, navigate]);
 
@@ -56,12 +57,12 @@ const Signup = () => {
     setLoading(true);
 
     try {
-      const response = await signup(formData);
-      setMessage(response.message || 'OTP sent to your email!');
-      // Redirect to OTP verification page after a short delay
+      await signup(formData);
+      setMessage('Account created successfully! Please check your email for verification.');
+      // Redirect to login page after a short delay
       setTimeout(() => {
-        navigate('/verify-otp');
-      }, 1500);
+        navigate('/login');
+      }, 2000);
     } catch (err) {
       setError(err.message || 'Signup failed. Please try again.');
     } finally {
@@ -70,16 +71,18 @@ const Signup = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-200 flex justify-center items-center pt-10 overflow-y-hidden">
+    <div className="min-h-screen flex justify-center items-center pt-10 overflow-y-hidden relative">
 
-    <Navbar/>
+      <Navbar />
+      <div className="absolute top-24 left-4 md:left-10 z-10">
+        <BackButton />
+      </div>
       {/* Signup Form */}
       <section
         ref={sectionRef}
         id="signup-form"
-        className={`w-full max-w-md transition-all duration-800 ease-in ${
-          isSectionVisible('signup-form') ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
-        }`}
+        className={`w-full max-w-md transition-all duration-800 ease-in ${isSectionVisible('signup-form') ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+          }`}
       >
         <div className="bg-white/70 backdrop-blur-md rounded-3xl p-12 shadow-lg border border-white/50">
           <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">

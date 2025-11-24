@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { useCart } from '../Components/CartContext';
 import { useNavigate } from 'react-router-dom';
-import { FaTrash, FaMinus, FaPlus, FaArrowLeft } from 'react-icons/fa';
+import { FaTrash, FaMinus, FaPlus } from 'react-icons/fa';
+import Navbar from '../Components/Navbar';
+import BackButton from '../Components/BackButton';
 
 const CartPage = () => {
   const { state, dispatch } = useCart();
@@ -37,29 +39,33 @@ const CartPage = () => {
 
   if (state.items.length === 0) {
     return (
-      <div className="min-h-screen bg-orange-50 pt-24 px-4 flex flex-col items-center justify-center">
-        <h2 className="text-3xl font-bold text-gray-800 mb-4">Your Cart is Empty</h2>
-        <p className="text-gray-600 mb-8">Looks like you haven't added any delicious food yet.</p>
-        <button
-          onClick={() => navigate('/')}
-          className="bg-gradient-to-r from-red-500 to-orange-500 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
-        >
-          Start Ordering
-        </button>
+      <div className="min-h-screen pt-10 px-4 flex flex-col items-center justify-center">
+        <Navbar />
+        <div className="w-full max-w-7xl mx-auto px-6 mt-4">
+          <BackButton />
+        </div>
+        <div className="flex flex-col items-center justify-center flex-grow">
+          <h2 className="text-3xl font-bold text-gray-800 mb-4">Your Cart is Empty</h2>
+          <p className="text-gray-600 mb-8">Looks like you haven't added any delicious food yet.</p>
+          <button
+            onClick={() => navigate('/')}
+            className="bg-gradient-to-r from-red-500 to-orange-500 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+          >
+            Start Ordering
+          </button>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-orange-50 pt-24 pb-12 px-4">
-      <div className="max-w-4xl mx-auto">
-        <button
-          onClick={() => navigate('/')}
-          className="flex items-center text-gray-600 hover:text-orange-500 mb-6 transition-colors"
-        >
-          <FaArrowLeft className="mr-2" /> Continue Shopping
-        </button>
+    <div className="min-h-screen pt-10 pb-12 px-4">
+      <Navbar />
+      <div className="max-w-7xl mx-auto px-6 mt-4 mb-8">
+        <BackButton />
+      </div>
 
+      <div className="max-w-4xl mx-auto">
         <h1 className="text-3xl font-bold text-gray-800 mb-8">Your Cart</h1>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Navbar from '../Components/Navbar';
 import { useAuth } from '../contexts/AuthContext';
+import BackButton from '../Components/BackButton';
 
 const Login = () => {
   const [visibleSections, setVisibleSections] = useState([]);
@@ -54,8 +55,8 @@ const Login = () => {
 
     try {
       await login(formData);
-      // Redirect to OTP verification page
-      navigate('/verify-otp');
+      // Redirect to home page
+      navigate('/');
     } catch (err) {
       setError(err.message || 'Login failed. Please try again.');
     } finally {
@@ -64,15 +65,17 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-200 flex justify-center items-center pt-10 overflow-y-hidden">
-    <Navbar/>
+    <div className="min-h-screen flex justify-center items-center pt-10 overflow-y-hidden relative">
+      <Navbar />
+      <div className="absolute top-24 left-4 md:left-10 z-10">
+        <BackButton />
+      </div>
       {/* Login Form */}
       <section
         ref={sectionRef}
         id="login-form"
-        className={`w-full max-w-md transition-all duration-800 ease-in ${
-          isSectionVisible('login-form') ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
-        }`}
+        className={`w-full max-w-md transition-all duration-800 ease-in ${isSectionVisible('login-form') ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+          }`}
       >
         <div className="bg-white/70 backdrop-blur-md rounded-3xl p-12 shadow-lg border border-white/50">
           <h1 className="text-4xl font-bold text-gray-800 mb-8 text-center">

@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 // src/Components/CartContext.jsx
 import React, { createContext, useContext, useReducer } from 'react';
 
@@ -6,12 +7,20 @@ const CartContext = createContext();
 const initialState = {
   items: [],
   totalItems: 0,
-  totalPrice: 0
+  totalPrice: 0,
+  restaurantId: null // Track the restaurant ID for the cart
 };
 
 function cartReducer(state, action) {
   switch (action.type) {
     case 'ADD_ITEM': {
+      // Check for restaurant conflict
+      if (state.restaurantId && state.restaurantId !== action.payload.restaurantId) {
+        // This check should ideally be done before dispatch, but we can enforce it here too
+        // For now, we'll assume the component handles the UI feedback for conflict
+        return state; 
+      }
+
       const existingItem = state.items.find(item => item.id === action.payload.id);
       let newItems;
       if (existingItem) {
@@ -28,7 +37,8 @@ function cartReducer(state, action) {
         ...state,
         items: newItems,
         totalItems: state.totalItems + 1,
-        totalPrice: state.totalPrice + action.payload.price
+        totalPrice: state.totalPrice + action.payload.price,
+        restaurantId: action.payload.restaurantId // Set restaurant ID if it's the first item
       };
     }
 
@@ -47,12 +57,19 @@ function cartReducer(state, action) {
         );
       }
 
-      return {
+      const newState = {
         ...state,
         items: newItems,
         totalItems: state.totalItems - 1,
         totalPrice: state.totalPrice - action.payload.price
       };
+
+      // If cart becomes empty, reset restaurantId
+      if (newState.items.length === 0) {
+        newState.restaurantId = null;
+      }
+
+      return newState;
     }
 
     case 'DELETE_ITEM': {
@@ -61,12 +78,19 @@ function cartReducer(state, action) {
 
       const newItems = state.items.filter(item => item.id !== action.payload.id);
 
-      return {
+      const newState = {
         ...state,
         items: newItems,
         totalItems: state.totalItems - itemToDelete.quantity,
         totalPrice: state.totalPrice - (itemToDelete.price * itemToDelete.quantity)
       };
+
+      // If cart becomes empty, reset restaurantId
+      if (newState.items.length === 0) {
+        newState.restaurantId = null;
+      }
+
+      return newState;
     }
 
     case 'CLEAR_CART':

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { FaHome, FaRobot, FaCog, FaSearch, FaUser, FaBars, FaTimes, FaShoppingCart } from 'react-icons/fa';
+import { FaHome, FaCog, FaSearch, FaUser, FaBars, FaTimes, FaShoppingCart } from 'react-icons/fa';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useCart } from './CartContext';
@@ -50,7 +50,7 @@ const Navbar = () => {
   return (
     <nav className="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 
                    bg-white/30 backdrop-blur-md 
-                   border border-amber-200/50 
+                   border border-orange-200/50 
                    shadow-xl rounded-full
                    w-full max-w-4xl px-4 md:px-6 py-2
                    hover:bg-white/40 transition-all duration-300">
@@ -60,7 +60,7 @@ const Navbar = () => {
             <Link 
               to="/" 
               className="text-gray-800 text-xl md:text-2xl font-bold 
-                         bg-gradient-to-r from-red-500 via-orange-500 to-amber-500 
+                         bg-gradient-to-r from-red-500 via-orange-500 to-yellow-500 
                          bg-clip-text text-transparent
                          hover:scale-105 transition-all duration-300"
             >
@@ -120,18 +120,15 @@ const Navbar = () => {
                                   bg-white/30 
                                   backdrop-blur-md 
                                   rounded-xl shadow-xl 
-                                  border border-amber-200/50
+                                  border border-orange-200/50
                                   overflow-hidden 
                                   animate-fadeIn
-                                  [--backdrop-blur:blur(12px)]
-                                  [backdrop-filter:var(--backdrop-blur)]
-                                  [-webkit-backdrop-filter:var(--backdrop-blur)]
                                   transition-all duration-300
                                   hover:bg-white/40">
                   <div className="py-2">
                     {isAuthenticated ? (
                       <>
-                        <div className="px-4 py-3 text-xs text-gray-600 border-b border-amber-100/50">
+                        <div className="px-4 py-3 text-xs text-gray-600 border-b border-orange-100/50">
                           {user?.name || user?.email}
                           <div className="text-xs text-orange-500 mt-1">
                             {user?.type === 'restaurant' ? 'Restaurant' : 'User'}
@@ -140,8 +137,8 @@ const Navbar = () => {
                         <button
                           onClick={handleLogout}
                           className="w-full text-left px-4 py-3 text-sm text-gray-800 
-                                   hover:bg-orange-50 hover:text-orange-600 
-                                   transition-colors"
+                                     hover:bg-orange-50 hover:text-orange-600 
+                                     transition-colors"
                         >
                           Logout
                         </button>
@@ -151,9 +148,9 @@ const Navbar = () => {
                         <Link
                           to="/login"
                           className="block px-4 py-3 text-sm text-gray-800 
-                                   hover:bg-orange-50 hover:text-orange-600 
-                                   transition-colors border-b border-amber-100/50
-                                   last:border-b-0"
+                                     hover:bg-orange-50 hover:text-orange-600 
+                                     transition-colors border-b border-orange-100/50
+                                     last:border-b-0"
                           onClick={() => setShowProfileMenu(false)}
                         >
                           Login
@@ -161,9 +158,8 @@ const Navbar = () => {
                         <Link
                           to="/signup"
                           className="block px-4 py-3 text-sm text-gray-800 
-                                   hover:bg-orange-50 hover:text-orange-600 
-                                   transition-colors border-b border-amber-100/50
-                                   last:border-b-0"
+                                     hover:bg-orange-50 hover:text-orange-600 
+                                     transition-colors"
                           onClick={() => setShowProfileMenu(false)}
                         >
                           Signup
@@ -174,16 +170,16 @@ const Navbar = () => {
                 </div>
               )}
             </div>
-          </div>
 
-          {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center">
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 text-gray-700 hover:text-orange-500 transition-colors"
-            >
-              {isMobileMenuOpen ? <FaTimes size={20} /> : <FaBars size={20} />}
-            </button>
+            {/* Mobile Menu Button */}
+            <div className="md:hidden flex items-center">
+              <button
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                className="p-2 text-gray-700 hover:text-orange-500 transition-colors"
+              >
+                {isMobileMenuOpen ? <FaTimes size={20} /> : <FaBars size={20} />}
+              </button>
+            </div>
           </div>
         </div>
 
@@ -248,12 +244,12 @@ const Navbar = () => {
                 {showProfileMenu && (
                   <div className="mt-1 ml-4 mr-4 
                                bg-white/90 backdrop-blur-sm 
-                               rounded-lg border border-amber-200/50
+                               rounded-lg border border-orange-200/50
                                shadow-lg animate-fadeIn">
                     <div className="py-2">
                       {isAuthenticated ? (
                         <>
-                          <div className="px-4 py-3 text-xs text-gray-600 border-b border-amber-100/50 rounded-t-lg">
+                          <div className="px-4 py-3 text-xs text-gray-600 border-b border-orange-100/50 rounded-t-lg">
                             {user?.name || user?.email}
                             <div className="text-xs text-orange-500 mt-1">
                               {user?.type === 'restaurant' ? 'Restaurant' : 'User'}
@@ -276,7 +272,7 @@ const Navbar = () => {
                             to="/login"
                             className="block px-4 py-3 text-sm text-gray-800 
                                      hover:bg-orange-50 hover:text-orange-600 
-                                     transition-colors border-b border-amber-100/50
+                                     transition-colors border-b border-orange-100/50
                                      last:border-b-0 rounded-t-lg"
                             onClick={() => {
                               setShowProfileMenu(false);
@@ -307,17 +303,6 @@ const Navbar = () => {
           </div>
         )}
       </div>
-
-      {/* Add animation styles */}
-      <style jsx>{`
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(-10px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fadeIn {
-          animation: fadeIn 0.3s ease-out forwards;
-        }
-      `}</style>
     </nav>
   );
 };

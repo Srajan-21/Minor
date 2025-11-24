@@ -50,17 +50,17 @@ const SplashScreen = () => {
   return (
     <div 
       ref={containerRef}
-      className="flex items-center justify-center h-screen bg-gradient-to-br from-amber-50 to-orange-200 transition-colors duration-1000"
+      className="flex items-center justify-center h-screen bg-gradient-to-br from-orange-100 to-orange-200 transition-colors duration-1000"
     >
-      <h1
-        ref={textRef}
-        className="text-gray-800 text-6xl md:text-8xl font-black tracking-wider select-none
-                  bg-gradient-to-r from-red-500 via-orange-500 to-amber-500 
-                  bg-clip-text text-transparent
-                  drop-shadow-lg"
-      >
-        TasteMate
-      </h1>
+      <div className="text-center animate-fadeIn">
+        <h1 
+          ref={textRef}
+          className="text-6xl md:text-8xl font-black text-transparent bg-clip-text 
+                  bg-gradient-to-r from-red-500 via-orange-500 to-yellow-500 
+                  drop-shadow-lg tracking-tighter transform scale-110 transition-transform duration-500">
+          TasteMate
+        </h1>
+      </div>
     </div>
   );
 };

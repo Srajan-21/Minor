@@ -40,7 +40,7 @@ const Home = () => {
   const isSectionVisible = (id) => visibleSections.includes(id);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-200 pt-10 ">
+    <div className="pt-10">
 
       <Navbar />
       {/* Hero Section */}
@@ -231,20 +231,7 @@ const Home = () => {
           isSectionVisible('cta') ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
         }`}
       >
-        <div className="absolute top-[-50%] left-[-50%] w-200 h-200 bg-radial-gradient from-white/10 to-transparent animate-pulse opacity-70"></div>
-        <style jsx>{`
-          @keyframes pulse {
-            0% { transform: scale(0.95); opacity: 0.7; }
-            50% { transform: scale(1.05); opacity: 0.3; }
-            100% { transform: scale(0.95); opacity: 0.7; }
-          }
-          .bg-radial-gradient {
-            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-          }
-          .animate-pulse {
-            animation: pulse 4s infinite;
-          }
-        `}</style>
+        <div className="absolute top-[-50%] left-[-50%] w-200 h-200 bg-radial-gradient animate-pulse-custom opacity-70"></div>
         <h2 className="text-4xl md:text-5xl font-black text-white mb-8 relative z-10">
           Ready to satisfy your cravings?
         </h2>
@@ -256,8 +243,6 @@ const Home = () => {
 
       <Footer />
     </div>
-
-    
   );
 };
 
